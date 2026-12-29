@@ -48,3 +48,8 @@ override, extra blocked keys, unparseable input, and the CLI paths.
 ## Licence
 
 MIT with Commons Clause. Copyright (c) 2026 Siddhant Neekhra. See [LICENSE.md](LICENSE.md).
+
+## What changed in 1.1
+
+**`--json`** prints one JSON array — `{"original", "cleaned", "removed"}` per URL — for scripts
+and pipes.

@@ -88,6 +88,8 @@ def main(argv=None):
                    help="also show which parameters were removed")
     p.add_argument("--keep", action="append", default=[],
                    help="a parameter to keep even though it looks like tracking (repeatable)")
+    p.add_argument("--json", action="store_true", dest="as_json",
+                   help="print one JSON array instead of plain lines")
     p.add_argument("--version", action="version", version=f"{APP} {VERSION}")
     args = p.parse_args(argv)
 
@@ -95,6 +97,15 @@ def main(argv=None):
     if not urls:
         p.print_help()
         return 2
+
+    if args.as_json:
+        import json
+        out = []
+        for url in urls:
+            cleaned, removed = clean(url, keep=args.keep)
+            out.append({"original": url, "cleaned": cleaned, "removed": removed})
+        print(json.dumps(out, indent=2))
+        return 0
 
     for url in urls:
         cleaned, removed = clean(url, keep=args.keep)

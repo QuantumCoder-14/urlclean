@@ -68,5 +68,24 @@ class TestCli(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("usage", out.getvalue().lower())
 
+    def test_json_output(self):
+        import json as _json
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = urlclean.main(["--json", "https://a.com/p?utm_source=x&id=1"])
+        self.assertEqual(code, 0)
+        data = _json.loads(out.getvalue())
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]["cleaned"], "https://a.com/p?id=1")
+        self.assertEqual(data[0]["removed"], ["utm_source"])
+
+    def test_json_multiple_urls(self):
+        import json as _json
+        out = io.StringIO()
+        with redirect_stdout(out):
+            urlclean.main(["--json", "https://a.com/?fbclid=1", "https://b.com/?gclid=2"])
+        data = _json.loads(out.getvalue())
+        self.assertEqual(len(data), 2)
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
